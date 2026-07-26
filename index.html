@@ -1,0 +1,1077 @@
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Трансформационные игры в Ташкенте с игропрактиком Екатериной Ивановой: Cash Flow, Самосаботаж и Шведский стол.">
+  <meta name="theme-color" content="#11101d">
+  <title>Клуб трансформационных игр — Екатерина Иванова</title>
+  <style>
+    :root {
+      --ink: #241c28;
+      --night: #17121f;
+      --night-2: #2a1d32;
+      --paper: #fffaf3;
+      --paper-2: #f4ecdf;
+      --plum: #754d83;
+      --violet: #c29bd4;
+      --coral: #dc7c69;
+      --gold: #e7bf72;
+      --mint: #c8d9c4;
+      --muted: #776d78;
+      --line: rgba(23, 20, 33, .12);
+      --radius: 28px;
+      --shadow: 0 22px 60px rgba(28, 21, 50, .13);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 24%, rgba(194,155,212,.08), transparent 23%),
+        radial-gradient(circle at 94% 70%, rgba(220,124,105,.07), transparent 22%),
+        var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      text-rendering: optimizeLegibility;
+    }
+    body.menu-open { overflow: hidden; }
+    img { display: block; width: 100%; }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    section { scroll-margin-top: 92px; }
+    .container { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 18px;
+      color: var(--plum);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 {
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-weight: 600;
+      line-height: .98;
+      letter-spacing: -.035em;
+    }
+    h2 { margin-bottom: 18px; font-size: clamp(38px, 5.2vw, 70px); }
+    .lead {
+      max-width: 720px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: clamp(17px, 2vw, 21px);
+    }
+    .section-head { margin-bottom: 44px; }
+    .section-pad { padding: 112px 0; }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 50;
+      height: 72px;
+      color: #fff;
+      background: rgba(17, 16, 29, .72);
+      border-bottom: 1px solid rgba(255,255,255,.09);
+      backdrop-filter: blur(18px);
+    }
+    .nav {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 820;
+      letter-spacing: -.02em;
+    }
+    .brand-mark {
+      width: 34px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--night);
+      background: linear-gradient(135deg, var(--gold), #fff1bc);
+      box-shadow: 0 0 0 6px rgba(242,198,109,.09);
+    }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a {
+      color: rgba(255,255,255,.72);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color .25s ease;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta {
+      padding: 11px 18px;
+      color: var(--night) !important;
+      border-radius: 999px;
+      background: var(--gold);
+    }
+    .menu-button {
+      display: none;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      color: #fff;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 820px;
+      padding: 144px 0 84px;
+      overflow: hidden;
+      color: #fff;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(194,155,212,.3), transparent 29%),
+        radial-gradient(circle at 88% 73%, rgba(220,124,105,.25), transparent 28%),
+        linear-gradient(145deg, #17121f 0%, #23172c 55%, #2f1b2c 100%);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .18;
+      background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(to bottom, #000, transparent 84%);
+    }
+    .hero::after {
+      content: "✦";
+      position: absolute;
+      right: 4%;
+      top: 11%;
+      width: 130px;
+      height: 130px;
+      display: grid;
+      place-items: center;
+      color: rgba(231,191,114,.7);
+      border: 1px solid rgba(231,191,114,.24);
+      border-radius: 50%;
+      font-size: 28px;
+      box-shadow: 0 0 0 24px rgba(231,191,114,.025), 0 0 0 48px rgba(231,191,114,.018);
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.04fr .96fr;
+      align-items: center;
+      gap: 72px;
+    }
+    .hero .eyebrow { color: var(--gold); }
+    h1 {
+      max-width: 760px;
+      margin-bottom: 28px;
+      font-size: clamp(58px, 7.3vw, 108px);
+      font-weight: 500;
+    }
+    .outline-word {
+      display: block;
+      color: rgba(255,255,255,.02);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -.02em;
+      -webkit-text-stroke: 1px rgba(255,248,238,.67);
+      text-stroke: 1px rgba(255,248,238,.67);
+      text-shadow: 0 0 48px rgba(194,155,212,.22);
+    }
+    .hero-copy {
+      max-width: 650px;
+      margin-bottom: 34px;
+      color: rgba(255,255,255,.74);
+      font-size: clamp(17px, 1.7vw, 20px);
+    }
+    .hero-copy strong { color: #fff; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 23px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 820;
+      text-decoration: none;
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+    }
+    .button:hover { transform: translateY(-3px); }
+    .button-primary {
+      color: var(--night);
+      background: linear-gradient(135deg, var(--gold), #ffe3a1);
+      box-shadow: 0 14px 38px rgba(231,191,114,.23);
+    }
+    .button-ghost {
+      color: #fff;
+      background: rgba(255,255,255,.07);
+      border-color: rgba(255,255,255,.2);
+    }
+    .hero-visual { position: relative; min-height: 560px; }
+    .hero-photo {
+      position: absolute;
+      inset: 12px 0 34px 46px;
+      height: 514px;
+      object-fit: cover;
+      border: 9px solid rgba(255,250,243,.92);
+      border-radius: 48% 52% 35% 65% / 41% 39% 61% 59%;
+      filter: saturate(.78) contrast(1.02) sepia(.06);
+      box-shadow: 0 35px 90px rgba(0,0,0,.36);
+    }
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -18px 40px 58px 3px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 49% 51% 37% 63% / 40% 44% 56% 60%;
+      transform: rotate(-4deg);
+    }
+    .float-card {
+      position: absolute;
+      z-index: 2;
+      width: 212px;
+      padding: 19px;
+      color: var(--night);
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 28px 12px 28px 12px;
+      box-shadow: 0 18px 55px rgba(0,0,0,.22);
+      backdrop-filter: blur(12px);
+    }
+    .float-card.top { top: 5px; right: -28px; transform: rotate(1.5deg); }
+    .float-card.bottom { bottom: 8px; left: 0; background: var(--gold); transform: rotate(-2deg); }
+    .float-card small { display: block; margin-bottom: 4px; color: #6d6670; font-weight: 750; }
+    .float-card strong { display: block; line-height: 1.2; font-size: 18px; }
+    .hero-meta {
+      position: absolute;
+      z-index: 2;
+      bottom: 5px;
+      right: 0;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: rgba(255,255,255,.78);
+      font-size: 13px;
+      font-weight: 750;
+    }
+    .hero-meta span:first-child {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      color: var(--night);
+      background: var(--mint);
+      border-radius: 50%;
+    }
+    .trust-row {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin-top: 70px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 24px;
+      overflow: hidden;
+      background: rgba(255,255,255,.11);
+    }
+    .trust-item {
+      padding: 22px 26px;
+      background: rgba(17,16,29,.72);
+    }
+    .trust-item strong { display: block; margin-bottom: 2px; font-size: 17px; }
+    .trust-item span { color: rgba(255,255,255,.58); font-size: 13px; }
+
+    .intro {
+      display: grid;
+      grid-template-columns: .7fr 1.3fr;
+      gap: 70px;
+      align-items: start;
+    }
+    .quote-card {
+      position: sticky;
+      top: 104px;
+      padding: 34px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(231,191,114,.22), transparent 26%),
+        linear-gradient(145deg, #81568a, #412a4c);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 42px 18px 42px 18px;
+      box-shadow: var(--shadow);
+    }
+    .quote-card .stars { color: var(--gold); font-size: 24px; letter-spacing: .2em; }
+    .quote-card blockquote {
+      margin: 40px 0 30px;
+      font-size: clamp(28px, 3vw, 43px);
+      font-weight: 790;
+      font-style: italic;
+      line-height: 1.08;
+      letter-spacing: -.04em;
+    }
+    .host-card {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,.2);
+    }
+    .host-avatar {
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      color: var(--plum);
+      background: var(--gold);
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: 900;
+    }
+    .host-card strong, .host-card span { display: block; }
+    .host-card span { color: rgba(255,255,255,.65); font-size: 13px; }
+    .intro-copy h2 { max-width: 720px; }
+    .intro-copy > p { max-width: 710px; color: var(--muted); font-size: 19px; }
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 36px;
+    }
+    .value-card {
+      min-height: 184px;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 26px 12px 26px 12px;
+      background: #fff;
+      transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+    }
+    .value-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(109,63,232,.35);
+      box-shadow: var(--shadow);
+    }
+    .value-card .icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 24px;
+      border-radius: 13px;
+      background: var(--paper-2);
+    }
+    .value-card h3 { margin-bottom: 9px; font-size: 20px; }
+    .value-card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .games { background: var(--paper-2); }
+    .game-card {
+      display: grid;
+      grid-template-columns: 1fr 1.16fr;
+      margin-bottom: 28px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid rgba(23,20,33,.08);
+      border-radius: 44px 18px 44px 18px;
+      box-shadow: 0 12px 45px rgba(28,21,50,.07);
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+    .game-card:hover { transform: translateY(-7px); box-shadow: var(--shadow); }
+    .game-card:nth-child(even) .game-media { order: 2; }
+    .game-media { position: relative; min-height: 580px; overflow: hidden; }
+    .game-media img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform .7s cubic-bezier(.2,.8,.2,1);
+    }
+    .game-card:hover .game-media img { transform: scale(1.045); }
+    .game-badge {
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      padding: 9px 13px;
+      color: #fff;
+      background: rgba(17,16,29,.72);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 820;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      backdrop-filter: blur(12px);
+    }
+    .game-content { display: flex; flex-direction: column; padding: 50px; }
+    .game-number { color: var(--plum); font-size: 13px; font-weight: 850; letter-spacing: .12em; }
+    .game-content h3 { margin: 16px 0 18px; font-size: clamp(38px, 4vw, 64px); }
+    .game-content > p { color: var(--muted); font-size: 17px; }
+    .game-points {
+      display: grid;
+      gap: 11px;
+      margin: 20px 0 30px;
+      padding: 0;
+      list-style: none;
+    }
+    .game-points li {
+      position: relative;
+      padding-left: 29px;
+      color: #3f3947;
+      font-size: 14px;
+    }
+    .game-points li::before {
+      content: "↗";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--coral);
+      font-weight: 900;
+    }
+    .result-box {
+      margin-top: auto;
+      padding: 20px 22px;
+      border-left: 4px solid var(--plum);
+      border-radius: 0 16px 16px 0;
+      background: #f4f0ff;
+    }
+    .result-box small {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--plum);
+      font-weight: 850;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .result-box p { margin: 0; font-size: 14px; font-weight: 690; }
+    .tags-wrap {
+      position: relative;
+      padding: 64px;
+      overflow: hidden;
+      color: #fff;
+      border-radius: 50px 18px 50px 18px;
+      background:
+        radial-gradient(circle at 88% 10%, rgba(220,124,105,.28), transparent 25%),
+        radial-gradient(circle at 8% 92%, rgba(194,155,212,.2), transparent 28%),
+        linear-gradient(145deg, #211727, #4a304f);
+    }
+    .tags-wrap::after {
+      content: "✦";
+      position: absolute;
+      top: -70px;
+      right: 20px;
+      color: rgba(255,255,255,.05);
+      font-size: 280px;
+      line-height: 1;
+    }
+    .tags-wrap h2 { position: relative; z-index: 1; max-width: 780px; }
+    .tags {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 34px;
+    }
+    .tag {
+      padding: 12px 17px;
+      color: rgba(255,255,255,.84);
+      border: 1px solid rgba(255,255,255,.17);
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      font-size: 14px;
+      font-weight: 720;
+      transition: color .25s ease, background .25s ease, transform .25s ease;
+    }
+    .tag:hover {
+      color: var(--night);
+      background: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .scenarios-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .scenario {
+      padding: 29px;
+      border: 1px solid var(--line);
+      border-radius: 30px 12px 30px 12px;
+      background: #fff;
+    }
+    .scenario-num {
+      display: inline-grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      margin-bottom: 36px;
+      color: #fff;
+      border-radius: 50%;
+      background: var(--plum);
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .scenario h3 { margin-bottom: 14px; font-size: 25px; }
+    .scenario p { margin-bottom: 22px; color: var(--muted); font-size: 14px; }
+    .scenario strong {
+      display: block;
+      padding-top: 17px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      counter-reset: steps;
+    }
+    .step {
+      min-height: 238px;
+      padding: 26px;
+      border-radius: 30px 12px 30px 12px;
+      background: var(--paper-2);
+      counter-increment: steps;
+    }
+    .step::before {
+      content: "0" counter(steps);
+      display: block;
+      margin-bottom: 68px;
+      color: var(--plum);
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .step h3 { margin-bottom: 10px; font-size: 21px; }
+    .step p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .faq-list { max-width: 860px; margin: 0 auto; border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 25px 0;
+      text-align: left;
+      color: var(--ink);
+      background: none;
+      border: 0;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 780;
+    }
+    .faq-question span:last-child {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      color: var(--plum);
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      transition: transform .25s ease;
+    }
+    .faq-item.open .faq-question span:last-child { transform: rotate(45deg); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+    .faq-answer p { max-width: 760px; margin: 0; padding: 0 0 25px; color: var(--muted); }
+
+    .cta-section { padding: 0 0 34px; }
+    .cta {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      align-items: end;
+      gap: 50px;
+      padding: 68px;
+      overflow: hidden;
+      color: #fff;
+      border-radius: 54px 20px 54px 20px;
+      background:
+        radial-gradient(circle at 92% 2%, rgba(231,191,114,.2), transparent 30%),
+        linear-gradient(135deg, #84588b, #5c385f);
+    }
+    .cta::before {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      right: -100px;
+      top: -180px;
+      border: 70px solid rgba(255,255,255,.08);
+      border-radius: 50%;
+    }
+    .cta h2 { margin-bottom: 20px; }
+    .cta p { max-width: 670px; margin-bottom: 0; color: rgba(255,255,255,.7); font-size: 18px; }
+    .cta-actions { position: relative; z-index: 1; display: grid; gap: 10px; }
+    .cta-actions .button { width: 100%; }
+    .cta-actions .button-ghost { border-color: rgba(255,255,255,.34); }
+
+    footer { padding: 28px 0 92px; color: var(--muted); }
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+    }
+    .credits { max-width: 590px; text-align: right; }
+    .credits a { text-underline-offset: 3px; }
+    .mobile-cta { display: none; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 1000px) {
+      .hero { min-height: auto; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-text { max-width: 780px; }
+      .hero-visual { min-height: 480px; width: min(620px, 100%); margin-inline: auto; }
+      .hero-photo { height: 435px; }
+      .intro { grid-template-columns: 1fr; }
+      .quote-card { position: relative; top: auto; }
+      .game-card { grid-template-columns: .9fr 1.1fr; }
+      .game-content { padding: 38px; }
+      .game-media { min-height: 620px; }
+      .scenarios-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .cta { grid-template-columns: 1fr; align-items: start; }
+      .cta-actions { max-width: 420px; }
+    }
+
+    @media (max-width: 760px) {
+      .container { width: min(100% - 28px, 680px); }
+      .section-pad { padding: 78px 0; }
+      .topbar { height: 64px; }
+      .nav-links {
+        position: fixed;
+        inset: 64px 0 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 5px;
+        padding: 28px 20px;
+        visibility: hidden;
+        opacity: 0;
+        background: rgba(17,16,29,.98);
+        transform: translateY(-15px);
+        transition: opacity .25s ease, transform .25s ease, visibility .25s;
+      }
+      .nav-links.open { visibility: visible; opacity: 1; transform: none; }
+      .nav-links a { padding: 14px; font-size: 18px; }
+      .nav-cta { margin-top: 12px; text-align: center; }
+      .menu-button { display: grid; place-items: center; }
+      .hero { padding: 114px 0 66px; }
+      .hero-grid { gap: 42px; }
+      h1 { font-size: clamp(52px, 16vw, 78px); }
+      .hero-visual { min-height: 400px; }
+      .hero-photo { inset: 0 5px 22px 32px; height: 370px; border-radius: 130px 130px 22px 22px; }
+      .hero-visual::before { inset: -13px 35px 45px 1px; }
+      .float-card { width: 174px; padding: 14px; }
+      .float-card.top { right: -3px; }
+      .float-card.bottom { left: 0; }
+      .float-card strong { font-size: 15px; }
+      .hero-meta { display: none; }
+      .trust-row { grid-template-columns: 1fr; margin-top: 45px; }
+      .value-grid { grid-template-columns: 1fr; }
+      .game-card, .game-card:nth-child(even) { display: flex; flex-direction: column; }
+      .game-card:nth-child(even) .game-media { order: 0; }
+      .game-media { min-height: 310px; height: 310px; }
+      .game-content { padding: 30px 24px 26px; }
+      .game-content h3 { font-size: 42px; }
+      .tags-wrap { padding: 44px 24px; }
+      .scenarios-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .step { min-height: 190px; }
+      .step::before { margin-bottom: 36px; }
+      .cta { padding: 44px 24px; }
+      .footer-row { flex-direction: column; }
+      .credits { text-align: left; }
+      .mobile-cta {
+        position: fixed;
+        z-index: 40;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        display: flex;
+        min-height: 54px;
+        align-items: center;
+        justify-content: center;
+        color: var(--night);
+        background: var(--gold);
+        border: 1px solid rgba(255,255,255,.55);
+        border-radius: 999px;
+        box-shadow: 0 16px 40px rgba(17,16,29,.3);
+        font-size: 14px;
+        font-weight: 900;
+        text-decoration: none;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .brand span:last-child { max-width: 190px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .hero-photo { left: 20px; }
+      .float-card.top { top: 8px; }
+      .float-card.bottom { bottom: 0; }
+      .actions .button { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav container" aria-label="Основная навигация">
+      <a class="brand" href="#top" aria-label="На главную">
+        <span class="brand-mark">✦</span>
+        <span>Клуб трансформационных игр</span>
+      </a>
+      <button class="menu-button" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+      <div class="nav-links">
+        <a href="#games">Игры</a>
+        <a href="#about">О клубе</a>
+        <a href="#format">Формат</a>
+        <a href="#faq">Вопросы</a>
+        <a class="nav-cta" href="https://t.me/+d1Hp7wVAu9RhNDUy" target="_blank" rel="noopener noreferrer">Вступить в Telegram</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-text">
+            <p class="eyebrow">Ташкент • групповые встречи</p>
+            <h1>Игра, после которой <span class="outline-word">видно следующий ход</span></h1>
+            <p class="hero-copy">Трансформационные игры с профессиональным игропрактиком <strong>Екатериной Ивановой</strong>. Без скучных лекций: проживите свой запрос в безопасной игровой среде и заберите решения в реальную жизнь.</p>
+            <div class="actions">
+              <a class="button button-primary" href="https://t.me/+d1Hp7wVAu9RhNDUy" target="_blank" rel="noopener noreferrer">Выбрать игру <span aria-hidden="true">↗</span></a>
+              <a class="button button-ghost" href="#games">Посмотреть 3 игры</a>
+            </div>
+          </div>
+          <div class="hero-visual" aria-label="Групповая настольная игра">
+            <img class="hero-photo" src="https://images.unsplash.com/photo-1621329505488-b2e1af3be4ef?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Деревянные игровые фишки с буквами на светлом фоне" fetchpriority="high">
+            <div class="float-card top"><small>Формат</small><strong>По расписанию или под вашу группу</strong></div>
+            <div class="float-card bottom"><small>В арсенале</small><strong>3 игры — 3 направления роста</strong></div>
+            <div class="hero-meta"><span>⌖</span><span>Живые встречи<br>в Ташкенте</span></div>
+          </div>
+        </div>
+        <div class="trust-row">
+          <div class="trust-item"><strong>Живой групповой формат</strong><span>Взаимодействие, обратная связь и энергия группы</span></div>
+          <div class="trust-item"><strong>Конкретный личный запрос</strong><span>Финансы, цель, отношения, карьера или привычки</span></div>
+          <div class="trust-item"><strong>Результат за одну встречу</strong><span>Новые наблюдения и следующий практический шаг</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="about">
+      <div class="container intro">
+        <aside class="quote-card reveal">
+          <div class="stars">✦ ✦ ✦</div>
+          <blockquote>«Говорите со Вселенной — и она вам ответит»</blockquote>
+          <div class="host-card">
+            <div class="host-avatar" aria-hidden="true">ЕИ</div>
+            <div><strong>Екатерина Иванова</strong><span>Профессиональный игропрактик • с 2016 года • более 10 лет практики</span></div>
+          </div>
+        </aside>
+        <div class="intro-copy">
+          <p class="eyebrow">Не просто настольная игра</p>
+          <h2>Увидеть привычный сценарий со стороны — и изменить его</h2>
+          <p>Игровое поле быстро проявляет решения, страхи и стратегии, которые сложно заметить в повседневной суете. Здесь можно экспериментировать, ошибаться и пробовать новое без последствий реального риска.</p>
+          <div class="value-grid">
+            <article class="value-card reveal">
+              <div class="icon" aria-hidden="true">◎</div>
+              <h3>Безопасная тренировка</h3>
+              <p>Проверяйте решения на игровом поле, прежде чем переносить их в жизнь или бизнес.</p>
+            </article>
+            <article class="value-card reveal">
+              <div class="icon" aria-hidden="true">↗</div>
+              <h3>Новый угол зрения</h3>
+              <p>Замечайте скрытые ограничения, альтернативы и ресурсы, которые раньше оставались вне фокуса.</p>
+            </article>
+            <article class="value-card reveal">
+              <div class="icon" aria-hidden="true">✦</div>
+              <h3>Энергия группы</h3>
+              <p>Наблюдения других участников помогают быстрее узнавать собственные сценарии.</p>
+            </article>
+            <article class="value-card reveal">
+              <div class="icon" aria-hidden="true">✓</div>
+              <h3>Грамотная обратная связь</h3>
+              <p>Завершайте встречу не только инсайтом, но и понятным следующим действием.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="games section-pad" id="games">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Выберите своё игровое поле</p>
+          <h2>Три игры.<br>Три точки изменения.</h2>
+          <p class="lead">От финансового мышления до внутренних ограничений и отношений с едой — приходите с темой, в которой сейчас особенно нужно движение.</p>
+        </header>
+
+        <article class="game-card reveal">
+          <div class="game-media">
+            <img src="https://images.unsplash.com/photo-1763729948735-df50fc3540df?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Расчёт бюджета с деньгами, блокнотом и калькулятором" loading="lazy">
+            <span class="game-badge">Финансовая игра • 3 часа</span>
+          </div>
+          <div class="game-content">
+            <span class="game-number">ИГРА 01</span>
+            <h3>Cash Flow</h3>
+            <p>Финансово-образовательный тренинг в формате бизнес-симулятора. За одну игру вы проходите путь от фиксированной зарплаты к финансовой независимости и развиваете финансовое мышление.</p>
+            <ul class="game-points">
+              <li>Управлять доходами, расходами и обязательствами</li>
+              <li>Покупать и продавать акции, работать с недвижимостью</li>
+              <li>Создавать пассивный доход и приближать свою мечту</li>
+              <li>Ошибаться в игре, чтобы точнее действовать в жизни</li>
+            </ul>
+            <div class="result-box">
+              <small>Что унесёте</small>
+              <p>Понимание своих финансовых привычек и новые варианты решений для личных денег или бизнеса.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="game-card reveal">
+          <div class="game-media">
+            <img src="https://images.unsplash.com/photo-1548234566-a19d86ac931c?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Женщина смотрит на своё отражение в зеркале" loading="lazy">
+            <span class="game-badge">Трансформационная игра</span>
+          </div>
+          <div class="game-content">
+            <span class="game-number">ИГРА 02</span>
+            <h3>Самосаботаж</h3>
+            <p>Игра о целях и внутренних причинах, по которым мы откладываем желаемые изменения. Подходит для запросов о бизнесе, финансах, карьере, любви, отношениях, здоровье и других сферах.</p>
+            <ul class="game-points">
+              <li>Познакомиться со скрытыми страхами и установками</li>
+              <li>Понять, что именно мешает двигаться к цели</li>
+              <li>Выявить, что пугает в возможных изменениях</li>
+              <li>Пересмотреть убеждения и жизненную стратегию</li>
+              <li>Сформировать реалистичный план действий</li>
+            </ul>
+            <div class="result-box">
+              <small>Что унесёте</small>
+              <p>Более ясную и укреплённую цель, понимание причины самосаботажа и первый шаг к изменениям.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="game-card reveal">
+          <div class="game-media">
+            <img src="https://images.unsplash.com/photo-1690299564243-9879e2f22654?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Богато сервированный шведский стол с разнообразными закусками" loading="lazy">
+            <span class="game-badge">Самопознание и пищевые привычки</span>
+          </div>
+          <div class="game-content">
+            <span class="game-number">ИГРА 03</span>
+            <h3>Шведский стол</h3>
+            <p>Трансформационная игра для исследования психологических предпосылок лишнего веса, пищевых привычек, самооценки и способов получать удовольствие не только через еду.</p>
+            <ul class="game-points">
+              <li>Увидеть возможные вторичные выгоды лишнего веса</li>
+              <li>Проследить связь эмоций, традиций и пищевых привычек</li>
+              <li>Понять, что мешало добиться результата раньше</li>
+              <li>Искать способы заботиться, благодарить и поддерживать себя</li>
+              <li>Заменять автоматическую стратегию «заедать» осознанным выбором</li>
+            </ul>
+            <div class="result-box">
+              <small>Что унесёте</small>
+              <p>Карту личных факторов, связанных с пищевым поведением, и идеи для более бережного диалога с собой.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="tags-wrap reveal">
+          <p class="eyebrow" style="color:var(--gold)">С каким запросом можно прийти</p>
+          <h2>Вы приносите тему.<br>Игра помогает увидеть систему.</h2>
+          <div class="tags" aria-label="Темы игровых запросов">
+            <span class="tag">Финансовая свобода</span>
+            <span class="tag">Деньги и привычки</span>
+            <span class="tag">Бизнес-решения</span>
+            <span class="tag">Карьера</span>
+            <span class="tag">Страх перемен</span>
+            <span class="tag">Большая цель</span>
+            <span class="tag">Отношения</span>
+            <span class="tag">Любовь</span>
+            <span class="tag">Самооценка</span>
+            <span class="tag">Пищевые привычки</span>
+            <span class="tag">Здоровье и забота о себе</span>
+            <span class="tag">Новая жизненная стратегия</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" style="padding-top:0">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Примеры игровых запросов</p>
+          <h2>Узнаёте себя?</h2>
+        </header>
+        <div class="scenarios-grid">
+          <article class="scenario reveal">
+            <span class="scenario-num">01</span>
+            <h3>«Деньги приходят, но не остаются»</h3>
+            <p>Есть доход, однако финансовой устойчивости и ощущения свободы всё ещё нет.</p>
+            <strong>Подойдёт: Cash Flow → увидеть привычную денежную стратегию.</strong>
+          </article>
+          <article class="scenario reveal">
+            <span class="scenario-num">02</span>
+            <h3>«Я знаю цель, но снова откладываю»</h3>
+            <p>План понятен, а движение останавливают сомнения, тревога или привычный сценарий.</p>
+            <strong>Подойдёт: «Самосаботаж» → найти внутренний стоп-сигнал.</strong>
+          </article>
+          <article class="scenario reveal">
+            <span class="scenario-num">03</span>
+            <h3>«Я устала начинать сначала»</h3>
+            <p>Информации о питании много, но срывы и недовольство собой повторяются.</p>
+            <strong>Подойдёт: «Шведский стол» → исследовать связь эмоций и еды.</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="format" style="background:#fff">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Как всё проходит</p>
+          <h2>От запроса<br>до следующего шага</h2>
+        </header>
+        <div class="steps">
+          <article class="step reveal"><h3>Выбираете игру</h3><p>Ориентируйтесь на тему, которая сейчас требует решения или нового взгляда.</p></article>
+          <article class="step reveal"><h3>Записываетесь</h3><p>На ближайшую встречу по расписанию или собираете собственную группу.</p></article>
+          <article class="step reveal"><h3>Играете в Ташкенте</h3><p>Екатерина ведёт процесс, объясняет правила и помогает удерживать фокус на запросе.</p></article>
+          <article class="step reveal"><h3>Фиксируете результат</h3><p>Собираете наблюдения и выбираете конкретное действие после игры.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="faq">
+      <div class="container">
+        <header class="section-head" style="text-align:center">
+          <p class="eyebrow">Перед записью</p>
+          <h2>Частые вопросы</h2>
+        </header>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false"><span>Нужно ли уметь играть в настольные игры?</span><span aria-hidden="true">+</span></button>
+            <div class="faq-answer"><p>Нет. Правила объясняются перед началом, а игропрактик сопровождает группу по ходу встречи.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false"><span>Можно прийти со своей группой?</span><span aria-hidden="true">+</span></button>
+            <div class="faq-answer"><p>Да. Игры проводятся как по расписанию, так и по отдельному запросу для готовой группы в Ташкенте.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false"><span>Сколько длится Cash Flow?</span><span aria-hidden="true">+</span></button>
+            <div class="faq-answer"><p>Продолжительность игры Cash Flow — около 3 часов.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false"><span>Где узнать расписание и стоимость?</span><span aria-hidden="true">+</span></button>
+            <div class="faq-answer"><p>Актуальные даты, условия и стоимость уточняйте в Telegram-группе или по телефону.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container cta reveal">
+        <div>
+          <p class="eyebrow" style="color:var(--gold)">Ваш ход</p>
+          <h2>Выберите вопрос, с которым хотите сдвинуться</h2>
+          <p>Напишите Екатерине, чтобы узнать ближайшую дату, выбрать игру или договориться о встрече для своей группы.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="button button-primary" href="https://t.me/+d1Hp7wVAu9RhNDUy" target="_blank" rel="noopener noreferrer">Перейти в Telegram <span aria-hidden="true">↗</span></a>
+          <a class="button button-ghost" href="tel:+998935619028">Позвонить: +998 93 561-90-28</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>© 2026 Клуб трансформационных игр • Ташкент</div>
+      <div class="credits">Фотографии: <a href="https://unsplash.com/photos/brown-wooden-blocks-on-white-surface-5y5StfMQelk" target="_blank" rel="noopener noreferrer">Brett Jordan</a>, <a href="https://unsplash.com/photos/hands-holding-money-and-using-calculator-on-phone-9JxJ3QdsA-I" target="_blank" rel="noopener noreferrer">Jakub Żerdzicki</a>, <a href="https://unsplash.com/photos/woman-facing-mirror-Zs3oNE2ObLU" target="_blank" rel="noopener noreferrer">Marcko Duarte</a>, <a href="https://unsplash.com/photos/a-table-full-of-food-and-glasses-of-water-_sH9ifV2yjY" target="_blank" rel="noopener noreferrer">Tim Pack</a> / Unsplash.</div>
+    </div>
+  </footer>
+
+  <a class="mobile-cta" href="https://t.me/+d1Hp7wVAu9RhNDUy" target="_blank" rel="noopener noreferrer">Записаться в Telegram ↗</a>
+
+  <script>
+    const menuButton = document.querySelector('.menu-button');
+    const navLinks = document.querySelector('.nav-links');
+    menuButton.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      document.body.classList.toggle('menu-open', isOpen);
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.textContent = isOpen ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      document.body.classList.remove('menu-open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.textContent = '☰';
+    }));
+
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.closest('.faq-item');
+        const answer = item.querySelector('.faq-answer');
+        const isOpen = item.classList.toggle('open');
+        button.setAttribute('aria-expanded', String(isOpen));
+        answer.style.maxHeight = isOpen ? answer.scrollHeight + 'px' : '0';
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+  </script>
+</body>
+</html>
